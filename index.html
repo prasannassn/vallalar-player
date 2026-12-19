@@ -4,7 +4,7 @@
      needs a page with a real https web address around it (YouTube "Error 153").
      Put this one file on any https site (for example GitHub Pages) and paste its
      address into CONFIG.player in www/index.html.
-     It takes ?v=VIDEO, ?list=PLAYLIST or ?channel=CHANNEL (live stream), and &hl=en|ta. -->
+     It takes ?v=VIDEO (optionally with &list=PLAYLIST), ?list=PLAYLIST or ?channel=CHANNEL (live stream), and &hl=en|ta. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,7 +19,7 @@
 var q = new URLSearchParams(location.search), ok = function (s) { return /^[A-Za-z0-9_-]{6,64}$/.test(s || ""); };
 var v = q.get("v"), list = q.get("list"), ch = q.get("channel"), hl = q.get("hl") === "ta" ? "ta" : "en";
 var base = "https://www.youtube-nocookie.com/embed/", path = null;
-if (ok(v)) path = encodeURIComponent(v) + "?";
+if (ok(v)) path = encodeURIComponent(v) + "?" + (ok(list) ? "list=" + encodeURIComponent(list) + "&" : "");
 else if (ok(list)) path = "videoseries?list=" + encodeURIComponent(list) + "&";
 else if (ok(ch)) path = "live_stream?channel=" + encodeURIComponent(ch) + "&";
 if (path) document.getElementById("f").src = base + path + "playsinline=1&rel=0&hl=" + hl + "&origin=" + encodeURIComponent(location.origin);

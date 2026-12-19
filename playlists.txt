@@ -1,0 +1,5 @@
+# One YouTube playlist id per line. The app's video pages read their lists from playlists.json,
+# which the workflow "Update video lists" rebuilds every day.
+PLz8LfJNEOs74kvAYm6icKZnbidfbq6hbK  Agaval discourse
+PLz8LfJNEOs77ZXnCzYzoDYKFnQzCn-4q9  Sanmarga lessons
+PLz8LfJNEOs76cSVtHeQVn7QslUHBjo-93  Thiruvarutpa Varalaaru - Anantha Bharathi discourse
