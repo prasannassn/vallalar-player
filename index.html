@@ -22,7 +22,7 @@ var base = "https://www.youtube-nocookie.com/embed/", path = null;
 if (ok(v)) path = encodeURIComponent(v) + "?" + (ok(list) ? "list=" + encodeURIComponent(list) + "&" : "");
 else if (ok(list)) path = "videoseries?list=" + encodeURIComponent(list) + "&";
 else if (ok(ch)) path = "live_stream?channel=" + encodeURIComponent(ch) + "&";
-if (path) document.getElementById("f").src = base + path + "playsinline=1&rel=0&hl=" + hl + "&origin=" + encodeURIComponent(location.origin);
+if (path) document.getElementById("f").src = base + path + (q.get("autoplay") === "1" ? "autoplay=1&" : "") + "playsinline=1&rel=0&hl=" + hl + "&origin=" + encodeURIComponent(location.origin);
 </script>
 </body>
 </html>
