@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Vallalar Universe: YouTube player page.
+     The phone app shows YouTube videos through this page, because YouTube's player
+     needs a page with a real https web address around it (YouTube "Error 153").
+     Put this one file on any https site (for example GitHub Pages) and paste its
+     address into CONFIG.player in www/index.html.
+     It takes ?v=VIDEO, ?list=PLAYLIST or ?channel=CHANNEL (live stream), and &hl=en|ta. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vallalar Universe player</title>
+<style>html,body{margin:0;height:100%;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<iframe id="f" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<script>
+var q = new URLSearchParams(location.search), ok = function (s) { return /^[A-Za-z0-9_-]{6,64}$/.test(s || ""); };
+var v = q.get("v"), list = q.get("list"), ch = q.get("channel"), hl = q.get("hl") === "ta" ? "ta" : "en";
+var base = "https://www.youtube-nocookie.com/embed/", path = null;
+if (ok(v)) path = encodeURIComponent(v) + "?";
+else if (ok(list)) path = "videoseries?list=" + encodeURIComponent(list) + "&";
+else if (ok(ch)) path = "live_stream?channel=" + encodeURIComponent(ch) + "&";
+if (path) document.getElementById("f").src = base + path + "playsinline=1&rel=0&hl=" + hl + "&origin=" + encodeURIComponent(location.origin);
+</script>
+</body>
+</html>
